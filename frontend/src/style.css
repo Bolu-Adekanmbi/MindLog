@@ -1,0 +1,111 @@
+.form-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  flex-direction: column;
+}
+
+.form {
+  width: 400px;
+  text-align: center;
+}
+
+.textarea {
+  width: 100%;
+  height: 200px;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font-size: 16px;
+  resize: vertical;
+  margin-bottom: 10px;
+}
+
+.button {
+  padding: 10px 20px;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.preview-container {
+  max-width: 1200px;
+  margin: 20px auto;
+  padding: 0 20px;
+}
+
+.preview-container h2 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.preview-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 20px;
+}
+
+.preview-card {
+  border: 1px solid #ddd;
+  padding: 15px;
+  border-radius: 8px;
+  background-color: #f9f9f9;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  aspect-ratio: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  transition: transform 0.2s;
+}
+
+.preview-card:hover {
+  transform: scale(1.1);
+}
+
+.delete-btn {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: none;
+  background: white;
+  color: #007bff;
+  font-size: 18px;
+  cursor: pointer;
+  display: none;
+  line-height: 1;
+  padding: 0;
+}
+
+/* Show delete button only when hovering the small hotspot or the button itself */
+.delete-hotspot {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 40px;
+  height: 40px;
+  /* keep invisible but capture hover */
+  background: transparent;
+}
+
+.delete-hotspot:hover+.delete-btn,
+.delete-btn:hover {
+  display: block;
+}
+
+.preview-content {
+  margin: 0 0 10px 0;
+  line-height: 1.5;
+}
+
+.preview-timestamp {
+  color: #666;
+  font-size: 0.9em;
+}
